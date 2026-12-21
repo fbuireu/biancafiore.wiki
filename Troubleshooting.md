@@ -50,12 +50,12 @@ Deliberate. A malformed publish date, an Article no byline credits, or an Origin
 
 ## A page answers 500 with an empty body
 
-The site's own 500 page could not render either. It reads the site settings and the footer menu from EmDash like every other page, so when D1 is unreachable the error page fails too and Astro answers a bare 500. Cached pages keep answering meanwhile, and the log still holds the *Unhandled server error* line with its `reference`. [Request Lifecycle](Request-Lifecycle#when-the-database-is-down) walks through it.
+The site's own 500 page could not render either. It reads the site settings and the footer menu from EmDash like every other page, so when D1 is unreachable the error page fails too and Astro answers a bare 500. Cached pages keep answering meanwhile, and the log still holds the _Unhandled server error_ line with its `reference`. [Request Lifecycle](Request-Lifecycle#when-the-database-is-down) walks through it.
 
 ---
 
 ## The docs test fails and I did not touch the docs
 
-A test reads the project's documents and asserts the claims it can check against the repository: scripts, aliases, the folder tree, the route list, env vars, cited paths, links, ADR numbering, and the code rules the coding standards list as enforced. A failure means the documents and the code disagree, so fix whichever is wrong. It parses the markdown shape of those documents, which means reformatting one can fail the build on its own.
+A test reads the project's documents and asserts the claims it can check against the repository: scripts, env vars, cited paths, links, ADR numbering, and the code rules the coding standards list as enforced. A failure means the documents and the code disagree, so fix whichever is wrong. It parses the markdown shape of those documents, which means reformatting one can fail the build on its own.
 
 **Never delete an assertion to make it pass.** When the honest answer is that a document leaves something out on purpose, that goes in the allowlist at the top of the test.
